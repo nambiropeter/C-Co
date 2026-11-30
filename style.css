@@ -124,7 +124,7 @@ main:focus {
     overflow: clip;
     background:
         linear-gradient(180deg, rgba(5, 9, 17, 0.46) 0%, rgba(5, 9, 17, 0.82) 62%, #080e19 100%),
-        url(images/skyscraper.jpeg);
+        url(./src/assets/skyscraper.jpeg);
     background-size: cover;
     background-position: center;
 }
