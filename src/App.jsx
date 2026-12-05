@@ -8,7 +8,9 @@ import HeroSection from './components/HeroSection';
 import SeoSchema from './components/SeoSchema';
 import SiteNav from './components/SiteNav';
 import ServicesSection from './components/ServicesSection';
+import SuccessStoriesSection from './components/SuccessStoriesSection';
 import {
+    ABOUT_TABS,
     LEGAL_SERVICE_SCHEMA,
     NAV_ITEMS,
     NAV_SECTION_IDS,
@@ -16,13 +18,17 @@ import {
     ORGANIZATION_SCHEMA,
     PERSON_SCHEMA,
     SERVICES,
+    STORIES,
     WEBSITE_SCHEMA
 } from './data/siteContent';
+import { useRevealObserver } from './hooks/useRevealObserver';
 import { useScrollSpy } from './hooks/useScrollSpy';
 
 function App() {
+    const [activeTab, setActiveTab] = useState(ABOUT_TABS[0].id);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const activeSection = useScrollSpy(NAV_SECTION_IDS);
+    useRevealObserver();
 
     return (
         <>
@@ -37,8 +43,9 @@ function App() {
             />
             <main id="main-content" tabIndex={-1}>
                 <HeroSection />
-                <AboutSection />
+                <AboutSection activeTab={activeTab} setActiveTab={setActiveTab} tabs={ABOUT_TABS} />
                 <ServicesSection services={SERVICES} />
+                <SuccessStoriesSection stories={STORIES} />
                 <ContactSection officeMapUrl={OFFICE_MAP_URL} />
             </main>
             <Footer />

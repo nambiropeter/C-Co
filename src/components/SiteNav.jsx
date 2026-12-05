@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const MOBILE_NAV_QUERY = '(max-width: 760px)';
+const MOBILE_NAV_QUERY = '(max-width: 980px)';
 
 export default function SiteNav({ isMenuOpen, setIsMenuOpen, navItems, activeSection }) {
     const navRef = useRef(null);
@@ -79,12 +79,12 @@ export default function SiteNav({ isMenuOpen, setIsMenuOpen, navItems, activeSec
                         })}
                         <li className="nav-menu-cta">
                             <a className="nav-cta" href="#contact" onClick={closeMenu}>
-                                Contact the firm
+                                Book a Consultation
                             </a>
                         </li>
                     </ul>
                     <a className="nav-cta nav-cta-bar" href="#contact" onClick={closeMenu}>
-                        Contact the firm
+                        Book a Consultation
                     </a>
                     <button
                         className={`hamburger ${isMenuOpen ? 'active' : ''}`}
