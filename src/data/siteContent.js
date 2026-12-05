@@ -1,8 +1,6 @@
 export const NAV_ITEMS = [
-    { href: '#header', label: 'Home' },
     { href: '#about', label: 'About' },
-    { href: '#services', label: 'Services' },
-    { href: '#success', label: 'Stories' },
+    { href: '#services', label: 'Practice areas' },
     { href: '#contact', label: 'Contact' }
 ];
 
@@ -29,95 +27,35 @@ function responsiveImage(stem, widths, aspect) {
     };
 }
 
-const PORTRAIT_ASPECT = 1587 / 2245;
+export const PARTNER_PORTRAIT = responsiveImage('mamati', [640, 850], 850 / 1280);
 
-export const ABOUT_PORTRAIT = responsiveImage('mamati', [640, 850], 850 / 1280);
-
-// Story cards sit in a 3-up grid (1180px container), 2-up under 1100px and 1-up under 768px.
-export const STORY_SIZES =
-    '(max-width: 768px) calc(100vw - 40px), (max-width: 1100px) calc((100vw - 62px) / 2), (max-width: 1220px) calc((100vw - 84px) / 3), 378px';
-
-export const ABOUT_PORTRAIT_SIZES = '(max-width: 1100px) calc(100vw - 40px), 568px';
-
-export const ABOUT_TABS = [
-    {
-        id: 'personalized',
-        label: 'Personalized Legal Strategies',
-        lead: 'Chebosi Mamati works to keep matters practical,',
-        body: 'We start by understanding the facts, the risks, and the outcome you actually need. Every strategy is built to be practical, specific, and aligned with the client’s commercial reality.'
-    },
-    {
-        id: 'client',
-        label: 'Client-Centric Approach',
-        lead: 'Clients work with Chebosi for clarity and follow-through,',
-        body: 'Clients work with us because communication is clear, advice is candid, and the process stays focused on progress. The goal is not just to advise, but to move the matter forward with confidence.'
-    },
-    {
-        id: 'architects',
-        label: 'Architects of Tailored Solutions',
-        lead: 'His strength',
-        body: 'We combine responsiveness with disciplined execution, so the legal work adapts as the matter evolves. That makes it easier to stay ahead of problems instead of reacting after the fact.'
-    }
-];
+// The portrait sits in the right-hand hero column on desktop and full width below 900px.
+export const PARTNER_PORTRAIT_SIZES = '(max-width: 900px) calc(100vw - 40px), 420px';
 
 export const SERVICES = [
     {
-        icon: 'fa-solid fa-handshake',
-        title: 'Litigation & Dispute Resolution',
+        title: 'Litigation and dispute resolution',
         description:
-            'From negotiation and mediation to full litigation, we help clients resolve disputes with a clear strategy and a steady hand.'
+            'Civil and commercial disputes, from demand letters and negotiated settlements to mediation and court proceedings.'
     },
     {
-        icon: 'fa-regular fa-building',
-        title: 'Corporate & Transactional',
+        title: 'Corporate and commercial',
         description:
-            'We support founders and established businesses with registrations, contracts, governance, and day-to-day commercial legal work.'
+            'Company registration, shareholder and partnership agreements, commercial contracts and company secretarial work.'
     },
     {
-        icon: 'fa-solid fa-person-military-pointing',
-        title: 'Intellectual Property',
+        title: 'Intellectual property',
         description:
-            'We help protect brands, creative assets, and inventions through registration, enforcement, and practical IP advice.'
+            'Registration and protection of trade marks, copyright and other creative and business assets, and action against infringement.'
     },
     {
-        icon: 'fa-solid fa-people-roof',
-        title: 'Family & Private Client',
-        description:
-            'We handle family and personal matters with discretion, care, and a strong focus on protecting what matters most.'
+        title: 'Family and private client',
+        description: 'Divorce, custody and maintenance, wills, and succession and probate.'
     },
     {
-        icon: 'fa-solid fa-file-signature',
         title: 'Conveyancing',
         description:
-            'We support property transactions with due diligence, drafting, completion, and practical guidance that keeps the process moving.'
-    }
-];
-
-export const STORIES = [
-    {
-        id: 'client-2024',
-        image: responsiveImage('man6', [480, 900], PORTRAIT_ASPECT),
-        alt: 'Client testimonial from a legal matter handled by Mamati and Company Advocates',
-        title: 'Client, 2024',
-        copy: '"Professional, responsive, and careful at every step of the matter."',
-        icon: 'fa-solid fa-user'
-    },
-    {
-        id: 'corporate-client',
-        image: responsiveImage('company', [480, 900], PORTRAIT_ASPECT),
-        alt: 'Corporate client testimonial for Mamati and Company Advocates',
-        title: 'Corporate Client',
-        copy: '"The firm communicates clearly, keeps matters moving, and always feels prepared."',
-        extra: 'Company based in Kenya',
-        icon: 'fa-solid fa-building'
-    },
-    {
-        id: 'client-follow-through',
-        image: responsiveImage('man6', [480, 900], PORTRAIT_ASPECT),
-        alt: 'Another client testimonial highlighting care and follow-through',
-        title: 'Client',
-        copy: '"Careful advice, strong follow-through, and a level of patience that made a difficult process manageable."',
-        icon: 'fa-solid fa-user'
+            'Buying, selling and leasing land and property: searches, sale agreements, transfers, charges and registration.'
     }
 ];
 
@@ -126,10 +64,10 @@ export const LEGAL_SERVICE_SCHEMA = {
     '@type': 'LegalService',
     name: 'Mamati and Company Advocates',
     description:
-        'Leading law firm in Nairobi, Kenya specializing in litigation, corporate law, intellectual property, family law, and conveyancing.',
+        'Law firm in Nairobi, Kenya, acting in litigation, corporate and commercial work, intellectual property, family law and conveyancing.',
     serviceType: [
         'Litigation and dispute resolution',
-        'Corporate and transactional law',
+        'Corporate and commercial law',
         'Intellectual property law',
         'Family and private client law',
         'Conveyancing'
@@ -189,10 +127,10 @@ export const PERSON_SCHEMA = {
     },
     url: 'https://mamatiadvocates.net/',
     description:
-        'Chebosi Mamati is the senior partner at Mamati and Company Advocates, focusing on practical legal solutions for clients in Kenya.',
+        'Chebosi Mamati is the senior partner at Mamati and Company Advocates, a law firm in Nairobi, Kenya.',
     knowsAbout: [
         'Litigation and dispute resolution',
-        'Corporate and transactional law',
+        'Corporate and commercial law',
         'Intellectual property law',
         'Family law',
         'Conveyancing'

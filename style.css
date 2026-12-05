@@ -1,66 +1,44 @@
 :root {
-    --bg: #080e19;
-    --bg-elevated: rgba(7, 12, 24, 0.84);
-    --surface: rgba(12, 19, 33, 0.8);
-    --surface-strong: #0d1527;
-    --border: rgba(255, 255, 255, 0.12);
-    --text: #f4efe6;
-    --muted: rgba(244, 239, 230, 0.74);
-    --accent: #c8a96a;
-    --accent-deep: #9a7b40;
-    --accent-soft: rgba(200, 169, 106, 0.14);
-    --shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
-    --radius-xl: 28px;
-    --radius-lg: 22px;
-    --radius-md: 16px;
-    --container: 1180px;
+    --bg: #faf9f6;
+    --bg-alt: #f1eee8;
+    --ink: #1c2026;
+    --muted: #4b525c;
+    --rule: #dcd7ce;
+    --accent: #9e1b1f;
+    --accent-dark: #7d1418;
+    --bar: #111111;
+    --container: 1080px;
+    --nav-height: 72px;
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Manrope', sans-serif;
 }
 
 html {
     scroll-behavior: smooth;
     /* Keeps section headings clear of the fixed nav bar when jumping to an anchor. */
-    scroll-padding-top: 118px;
+    scroll-padding-top: calc(var(--nav-height) + 16px);
     -webkit-text-size-adjust: 100%;
 }
 
 body {
-    color: var(--text);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
     overflow-wrap: break-word;
-    background:
-        radial-gradient(circle at top left, rgba(200, 169, 106, 0.12), transparent 34%),
-        radial-gradient(circle at top right, rgba(90, 116, 179, 0.11), transparent 26%),
-        linear-gradient(180deg, #050b15 0%, #080e19 48%, #07101d 100%);
-    overflow-x: hidden;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 140px 140px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 85%);
-    opacity: 0.22;
-    z-index: -1;
 }
 
 a {
     color: inherit;
-}
-
-a,
-button {
-    -webkit-tap-highlight-color: rgba(200, 169, 106, 0.2);
 }
 
 img {
@@ -68,7 +46,7 @@ img {
     max-width: 100%;
 }
 
-/* <picture> is only a wrapper; let the <img> take part in the grid directly. */
+/* <picture> is only a wrapper; let the <img> take part in the layout directly. */
 picture {
     display: contents;
 }
@@ -84,21 +62,19 @@ picture {
 
 .skip-link {
     position: fixed;
-    top: 14px;
-    left: 50%;
+    top: 12px;
+    left: 12px;
     z-index: 2000;
-    padding: 12px 22px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #101726;
-    font-weight: 800;
+    padding: 10px 16px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 600;
     text-decoration: none;
-    transform: translate(-50%, -160%);
-    transition: transform 0.2s ease;
+    transform: translateY(-200%);
 }
 
 .skip-link:focus {
-    transform: translate(-50%, 0);
+    transform: none;
 }
 
 main:focus {
@@ -114,115 +90,65 @@ main:focus {
     margin: 0 auto;
 }
 
-#header {
-    position: relative;
-    min-height: 100vh;
-    /* svh ignores the collapsing mobile browser chrome, so the hero does not
-       jump as the address bar hides and reappears. */
-    min-height: 100svh;
-    padding-top: 96px;
-    overflow: clip;
-    background:
-        linear-gradient(180deg, rgba(5, 9, 17, 0.46) 0%, rgba(5, 9, 17, 0.82) 62%, #080e19 100%),
-        url(./src/assets/skyscraper.jpeg);
-    background-size: cover;
-    background-position: center;
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
 }
 
-#header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 18% 20%, rgba(200, 169, 106, 0.22), transparent 20%),
-        radial-gradient(circle at 80% 24%, rgba(255, 255, 255, 0.08), transparent 18%),
-        linear-gradient(180deg, rgba(3, 6, 12, 0.34), rgba(3, 6, 12, 0.72));
-    pointer-events: none;
-}
+/* ---------- Nav ---------- */
 
-#header .container {
-    position: relative;
-    z-index: 2;
+.site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    background: var(--bar);
+    padding-top: env(safe-area-inset-top);
 }
 
 .site-nav {
-    position: fixed;
-    top: 14px;
-    left: 50%;
-    right: auto;
     width: min(
-        calc(var(--container) + 56px),
-        calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right))
+        var(--container),
+        calc(100% - 40px - env(safe-area-inset-left) - env(safe-area-inset-right))
     );
-    height: 86px;
-    padding: 0 26px;
+    height: var(--nav-height);
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    transform: translateX(-50%);
-    border-radius: 24px;
-    background:
-        linear-gradient(140deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04) 34%, rgba(7, 14, 28, 0.3) 100%),
-        rgba(7, 14, 28, 0.46);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-        0 18px 42px rgba(0, 0, 0, 0.38);
-    backdrop-filter: blur(26px) saturate(180%);
-    -webkit-backdrop-filter: blur(26px) saturate(180%);
-    overflow: hidden;
-    z-index: 1000;
-}
-
-.site-nav::before,
-.site-nav::after {
-    content: '';
-    position: absolute;
-    pointer-events: none;
-}
-
-.site-nav::before {
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 36%, transparent 70%);
-}
-
-.site-nav::after {
-    inset: auto -12% -65% auto;
-    width: 62%;
-    aspect-ratio: 1;
-    background: radial-gradient(circle, rgba(200, 169, 106, 0.24), transparent 68%);
+    gap: 20px;
+    position: relative;
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
     text-decoration: none;
+    color: #fff;
 }
 
 .logo {
-    width: 136px;
+    width: 88px;
     height: auto;
-    object-fit: contain;
+    flex: 0 0 auto;
 }
 
 .brand-text {
-    display: none;
-    color: var(--text);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 28px;
 }
 
 .nav-menu {
@@ -232,105 +158,41 @@ main:focus {
     list-style: none;
 }
 
-.nav-menu li {
-    display: inline-flex;
-}
-
-/* The consultation button is duplicated inside the drop-down menu so it stays
-   reachable on the narrow layouts where the nav bar has no room for it. */
+/* The contact button is duplicated inside the drop-down menu so it stays
+   reachable on narrow layouts where the bar has no room for it. */
 .nav-menu .nav-menu-cta {
     display: none;
 }
 
 .nav-menu a {
-    position: relative;
-    padding: 6px 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.98rem;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.84);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    transition: color 0.25s ease;
-}
-
-.nav-menu a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), rgba(200, 169, 106, 0.25));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
 }
 
 .nav-menu a:hover,
-.nav-menu a:focus-visible {
-    color: var(--text);
-}
-
-.nav-menu a:hover::after,
-.nav-menu a:focus-visible::after {
-    transform: scaleX(1);
-}
-
 .nav-menu a.is-current {
-    color: var(--text);
+    color: #fff;
+    border-bottom-color: rgba(255, 255, 255, 0.7);
 }
 
-.nav-menu a.is-current::after {
-    transform: scaleX(1);
-}
-
-.nav-cta,
-.primary-btn,
-.secondary-btn,
-.panel-link {
+.nav-cta {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-radius: 999px;
-    font-weight: 700;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 3px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
     text-decoration: none;
-    transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease,
-        box-shadow 0.25s ease;
 }
 
-.nav-cta,
-.primary-btn {
-    padding: 13px 22px;
-    background: linear-gradient(135deg, var(--accent), #d6be8b);
-    color: #101726;
-    box-shadow: 0 16px 30px rgba(200, 169, 106, 0.24);
-}
-
-.nav-cta:hover,
-.primary-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 20px 34px rgba(200, 169, 106, 0.3);
-}
-
-.secondary-btn,
-.panel-link {
-    padding: 13px 22px;
-    color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(10px);
-}
-
-.secondary-btn:hover,
-.panel-link:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(200, 169, 106, 0.44);
+.nav-cta:hover {
+    background: #fff;
+    color: var(--bar);
 }
 
 .hamburger {
@@ -342,19 +204,16 @@ main:focus {
     /* 44px square: the minimum comfortable touch target. */
     width: 44px;
     height: 44px;
-    cursor: pointer;
     background: transparent;
     border: 0;
-    padding: 0;
-    border-radius: 12px;
+    cursor: pointer;
 }
 
 .hamburger span {
-    width: 24px;
+    width: 22px;
     height: 2px;
-    border-radius: 999px;
     background: #fff;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .hamburger.active span:nth-child(1) {
@@ -369,521 +228,261 @@ main:focus {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-.hamburger:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+.hamburger:focus-visible,
+.nav-menu a:focus-visible,
+.nav-cta:focus-visible {
+    outline-color: #fff;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 3px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.primary-btn {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.secondary-btn {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+}
+
+.secondary-btn:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+.text-link,
+.facts a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.text-link:hover,
+.facts a:hover {
+    color: var(--accent-dark);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+    padding: calc(var(--nav-height) + env(safe-area-inset-top) + 72px) 0 72px;
+    border-bottom: 1px solid var(--rule);
 }
 
 .hero-grid {
-    min-height: calc(100vh - 96px);
-    min-height: calc(100svh - 96px);
-    padding: 64px 0 42px;
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 64px;
     align-items: center;
-    gap: 42px;
 }
 
-.hero-copy {
-    max-width: 760px;
-    padding: 18px 0 18px;
-}
-
-.eyebrow,
-.section-kicker,
-.panel-label {
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-size: 0.78rem;
-    font-weight: 800;
+.hero-tag {
     color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
-.hero-copy h1 {
-    margin-top: 16px;
-    max-width: 11ch;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.4rem, 6vw, 6.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
+.hero h1 {
+    margin-top: 10px;
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height: 1.1;
     text-wrap: balance;
 }
 
 .hero-lead {
-    margin-top: 22px;
-    max-width: 620px;
-    font-size: 1.08rem;
-    line-height: 1.8;
+    margin-top: 20px;
+    max-width: 58ch;
     color: var(--muted);
-}
-
-.hero-actions,
-.contact-actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
-
-.hero-metrics {
-    margin-top: 30px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.hero-metrics > div {
-    padding: 18px 18px 16px;
-    border-radius: var(--radius-md);
-    background: rgba(9, 14, 25, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    box-shadow: var(--shadow);
-}
-
-.hero-metrics strong {
-    display: block;
     font-size: 1.15rem;
-    color: var(--text);
 }
 
-.hero-metrics span {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.5;
-}
-
-.hero-panel,
-.location-card,
-.service-card,
-.success1,
-.about-col-1 img,
-.tab-links,
-.tab-contents,
-.contact-left,
-.contact-right {
-    border-radius: var(--radius-xl);
-}
-
-.hero-panel {
-    position: relative;
-    padding: 30px;
-    background: linear-gradient(180deg, rgba(13, 21, 36, 0.9), rgba(9, 15, 28, 0.96));
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(16px);
-}
-
-.hero-panel::before {
-    content: '';
-    position: absolute;
-    inset: 18px;
-    border-radius: calc(var(--radius-xl) - 10px);
-    border: 1px solid rgba(200, 169, 106, 0.14);
-    pointer-events: none;
-}
-
-.hero-panel h2 {
-    margin-top: 10px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.15rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-}
-
-.hero-panel ul {
-    margin-top: 22px;
-    padding-left: 18px;
-    display: grid;
-    gap: 14px;
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.hero-panel li::marker {
-    color: var(--accent);
-}
-
-.hero-panel .panel-link {
-    margin-top: 24px;
-}
-
-#about,
-#services,
-#success,
-#contact {
-    padding: 96px 0;
-}
-
-.row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 44px;
-    align-items: center;
-}
-
-.about-col-1 img {
-    width: 100%;
-    /* The intrinsic width/height attributes reserve space while loading; height:auto
-       hands the final ratio back to aspect-ratio below. */
-    height: auto;
-    aspect-ratio: 0.92;
-    object-fit: cover;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.about-col-2 {
+.hero-address {
+    margin-top: 14px;
     color: var(--muted);
 }
 
-.sub-title {
-    margin-top: 10px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.4rem, 4vw, 4.2rem);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
-    color: var(--text);
-}
-
-.section-intro,
-.about-col-2 > p,
-.contact-lead {
-    margin-top: 18px;
-    max-width: 62ch;
-    line-height: 1.8;
-    color: var(--muted);
-}
-
-.about-points {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.about-points span {
-    padding: 10px 14px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: #f3e6c9;
-    border: 1px solid rgba(200, 169, 106, 0.18);
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.tab-titles {
+.hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 28px 0 24px;
+    margin-top: 28px;
 }
 
-.tab-links {
-    padding: 13px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
-    cursor: pointer;
-    font-size: 0.96rem;
-    font-weight: 700;
-    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.tab-links:hover,
-.tab-links:focus-visible {
-    transform: translateY(-1px);
-    border-color: rgba(200, 169, 106, 0.48);
-    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.2);
-}
-
-.tab-links.active-link {
-    background: linear-gradient(135deg, rgba(200, 169, 106, 0.95), rgba(169, 136, 71, 0.92));
-    color: #101726;
-    border-color: transparent;
-}
-
-.tab-contents {
-    display: none;
-    padding: 22px 24px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: var(--shadow);
-}
-
-.tab-contents.active-tab {
-    display: block;
-}
-
-.tab-contents p {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-.tab-contents p span {
-    color: #f6e5c0;
-    font-weight: 800;
-}
-
-.services-list,
-.success-stories {
-    list-style: none;
-}
-
-.services-list {
-    margin-top: 32px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.service-card,
-.success1,
-.location-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, rgba(13, 21, 36, 0.96), rgba(8, 13, 24, 0.96));
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: var(--shadow);
-}
-
-.service-card {
-    padding: 28px 24px 26px;
-    transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
-}
-
-.service-card::after {
-    content: '';
-    position: absolute;
-    inset: auto 24px 0 24px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(200, 169, 106, 0.8), transparent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .service-card:hover {
-        transform: translateY(-8px);
-        border-color: rgba(200, 169, 106, 0.35);
-    }
-}
-
-.service-index {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 48px;
-    height: 48px;
-    padding: 0 12px;
-    border-radius: 999px;
-    background: rgba(200, 169, 106, 0.15);
-    color: #f4e8ce;
-    font-size: 0.88rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-}
-
-.service-card i {
-    display: inline-flex;
-    margin-top: 22px;
-    font-size: 1.9rem;
-    color: var(--accent);
-}
-
-.services-list h3 {
-    margin-top: 18px;
-    font-size: 1.18rem;
-    line-height: 1.35;
-    color: var(--text);
-}
-
-.services-list p {
-    margin-top: 12px;
-    color: var(--muted);
-    line-height: 1.75;
-    font-size: 0.96rem;
-}
-
-.success-stories {
-    margin-top: 32px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.success1 {
-    border-radius: var(--radius-xl);
-}
-
-.success1 img {
+.hero-portrait img {
     width: 100%;
     height: auto;
-    aspect-ratio: 0.88;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    filter: saturate(0.95) contrast(1.02);
-    transition: transform 0.5s ease;
+    object-position: center 20%;
 }
 
-.layer {
-    position: absolute;
-    inset: auto 0 0;
-    min-height: 52%;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 10px;
-    background: linear-gradient(180deg, rgba(10, 16, 29, 0.08), rgba(10, 16, 29, 0.96));
-    transition: transform 0.4s ease;
-}
-
-.layer h3 {
-    color: var(--text);
-    font-size: 1.1rem;
-}
-
-.layer p {
-    color: rgba(244, 239, 230, 0.82);
-    line-height: 1.7;
+.hero-portrait figcaption {
+    margin-top: 10px;
+    color: var(--muted);
     font-size: 0.95rem;
 }
 
-.layer i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 10px;
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    color: #101726;
-    background: linear-gradient(135deg, var(--accent), #dfc58f);
+/* ---------- Sections ---------- */
+
+#about,
+#services,
+#contact {
+    padding: 80px 0;
 }
 
-/* Only devices with a real pointer get the hover-to-reveal treatment. On a
-   phone or tablet there is no hover, so the testimonial is shown outright
-   instead of being stuck behind an interaction that cannot happen. */
-@media (hover: hover) and (pointer: fine) {
-    .layer {
-        transform: translateY(42%);
-    }
-
-    .success1:hover img {
-        transform: scale(1.06);
-    }
-
-    .success1:hover .layer,
-    .success1:focus-within .layer {
-        transform: translateY(0);
-    }
+#services {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
 }
 
-.contact-left,
-.contact-right {
-    padding: 28px;
-    background: linear-gradient(180deg, rgba(13, 21, 36, 0.94), rgba(8, 13, 24, 0.94));
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: var(--shadow);
+.sub-title {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
 }
 
-.contact-left p,
-.contact-right p {
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+    align-items: start;
+}
+
+.two-col p {
     margin-top: 16px;
-    line-height: 1.8;
+    color: var(--muted);
+    max-width: 60ch;
+}
+
+.facts {
+    border-top: 1px solid var(--rule);
+}
+
+.sub-title + .facts {
+    margin-top: 20px;
+}
+
+.facts > div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--muted);
 }
 
-.contact-left p i,
-.contact-right p a i {
-    color: var(--accent);
-    margin-right: 10px;
-    font-size: 1.1rem;
+.facts dd {
+    margin-top: 2px;
 }
 
-.location-card {
-    padding: 28px;
+.services-list {
+    list-style: none;
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+    border-top: 1px solid var(--rule);
 }
 
-.contact-line a {
-    color: var(--text);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(200, 169, 106, 0.45);
-    overflow-wrap: anywhere;
-    transition: border-color 0.25s ease, color 0.25s ease;
+.services-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
 }
 
-.contact-line a:hover,
-.contact-line a:focus-visible {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+.services-list h3 {
+    font-size: 1.25rem;
 }
 
-.location-card address {
-    margin-top: 18px;
+.services-list p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+#contact address {
+    margin-top: 20px;
     font-style: normal;
-    line-height: 1.8;
     color: var(--muted);
 }
 
-.location-card p {
-    margin-top: 18px;
+#contact .text-link {
+    display: inline-block;
+    margin-top: 14px;
 }
 
-.location-card .panel-link {
-    margin-top: 22px;
+/* ---------- Footer ---------- */
+
+.site-footer {
+    background: var(--bar);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.95rem;
+    padding: 24px 0 max(24px, env(safe-area-inset-bottom));
 }
 
-.copyright {
-    width: 100%;
-    margin-top: 72px;
-    padding: 18px 0;
-    text-align: center;
-    color: rgba(244, 239, 230, 0.78);
-    padding-bottom: max(18px, env(safe-area-inset-bottom));
-    background: rgba(3, 7, 14, 0.9);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
 }
 
-/* Sections are visible by default. The reveal animation is only armed once the
-   script confirms IntersectionObserver is available and motion is welcome, so a
-   failed bundle or an old browser never leaves the page blank. */
-.js-reveal .reveal {
-    opacity: 0;
-    transform: translateY(34px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    will-change: opacity, transform;
+.site-footer a {
+    color: #fff;
 }
 
-.js-reveal .reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-    will-change: auto;
-}
+/* ---------- Responsive ---------- */
 
-@media only screen and (max-width: 1100px) {
+@media only screen and (max-width: 900px) {
     .hero-grid,
-    .row {
+    .two-col {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-portrait {
+        max-width: 420px;
+    }
+
+    .services-list {
         grid-template-columns: 1fr;
     }
-
-    .services-list,
-    .success-stories {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .hero-copy h1 {
-        max-width: 12ch;
-    }
 }
 
-/* Logo, five links and the consultation button stop fitting in one bar at
-   roughly 980px, which covers portrait tablets and small laptops as well as
-   phones. Below that the links collapse into the drop-down menu. */
-@media only screen and (max-width: 980px) {
-    .site-nav {
-        overflow: visible;
+/* Logo, name, three links and the contact button stop fitting in one bar at
+   roughly 760px. Below that the links collapse into the drop-down menu. */
+@media only screen and (max-width: 760px) {
+    :root {
+        --nav-height: 64px;
+    }
+
+    .logo {
+        width: 72px;
+    }
+
+    .brand-text {
+        font-size: 0.95rem;
+        white-space: normal;
+        line-height: 1.2;
     }
 
     .nav-cta-bar {
@@ -896,255 +495,81 @@ main:focus {
 
     .nav-menu {
         position: absolute;
-        top: calc(100% + 10px);
-        left: 0;
-        width: 100%;
-        padding: 12px 16px 16px;
+        top: 100%;
+        left: calc(-20px - env(safe-area-inset-left));
+        right: calc(-20px - env(safe-area-inset-right));
+        padding: 8px 20px 20px;
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
-        background: rgba(3, 7, 14, 0.97);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 16px;
-        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
-        transform: translateY(-10px);
-        opacity: 0;
+        gap: 0;
+        background: var(--bar);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
         visibility: hidden;
-        transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
-        pointer-events: none;
-        z-index: 1001;
+        opacity: 0;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .nav-menu.active {
-        transform: translateY(0);
-        opacity: 1;
         visibility: visible;
-        pointer-events: auto;
-    }
-
-    .nav-menu li {
-        display: block;
+        opacity: 1;
     }
 
     /* Full-width rows at least 44px tall, so each link is an easy tap. */
     .nav-menu a {
         display: flex;
         align-items: center;
-        min-height: 44px;
-        padding: 6px 2px;
-        font-size: 1rem;
+        min-height: 48px;
+        font-size: 1.05rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .nav-menu a::after {
-        width: 28px;
+    .nav-menu a.is-current {
+        border-bottom-color: rgba(255, 255, 255, 0.12);
     }
 
     .nav-menu .nav-menu-cta {
         display: block;
-        margin-top: 10px;
+        margin-top: 16px;
     }
 
-    .nav-menu-cta .nav-cta {
+    .nav-menu .nav-cta {
         width: 100%;
-    }
-}
-
-@media only screen and (max-width: 768px) {
-    html {
-        /* Matches the shorter nav bar at this width. */
-        scroll-padding-top: 100px;
+        justify-content: center;
+        min-height: 48px;
     }
 
-    .site-nav {
-        height: 76px;
-        top: 10px;
-        width: calc(100% - 16px);
-        padding: 0 14px;
-        border-radius: 18px;
-        overflow: visible;
-    }
-
-    .brand {
-        gap: 8px;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .logo {
-        display: block;
-        width: 64px;
-        max-height: 34px;
-    }
-
-    .brand-text {
-        display: inline-flex;
-        max-width: clamp(150px, 56vw, 240px);
-        line-height: 1.12;
-        overflow: hidden;
-        white-space: normal;
-        text-transform: none;
-        font-size: 0.68rem;
-        letter-spacing: 0.01em;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-    }
-
-    .nav-actions {
-        gap: 8px;
-        flex: 0 0 auto;
-    }
-
-    #header {
-        padding-top: 76px;
-        background-position: center 28%;
-    }
-
-    .hero-grid {
-        padding: 34px 0 30px;
-        min-height: calc(100vh - 76px);
-        min-height: calc(100svh - 76px);
-        gap: 22px;
-    }
-
-    .hero-copy h1 {
-        max-width: 11ch;
-        font-size: clamp(2.8rem, 13vw, 4.4rem);
-    }
-
-    .hero-lead {
-        font-size: 1rem;
-    }
-
-    .hero-metrics {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-panel,
-    .contact-left,
-    .contact-right,
-    .service-card,
-    .success1,
-    .location-card {
-        border-radius: 22px;
-    }
-
-    .services-list,
-    .success-stories {
-        grid-template-columns: 1fr;
+    .hero {
+        padding-top: calc(var(--nav-height) + env(safe-area-inset-top) + 40px);
+        padding-bottom: 56px;
     }
 
     #about,
     #services,
-    #success,
-    #contact {
-        padding: 76px 0;
-    }
-
-    .sub-title {
-        font-size: clamp(2rem, 9vw, 3rem);
-    }
-
-    .hero-panel h2 {
-        font-size: 1.85rem;
-    }
-
-    .tab-titles,
-    .hero-actions,
-    .contact-actions,
-    .about-points {
-        gap: 10px;
-    }
-
-    .tab-links,
-    .primary-btn,
-    .secondary-btn,
-    .panel-link {
-        width: 100%;
-    }
-
-    .tab-links {
-        text-align: center;
-    }
-
-    .layer {
-        min-height: auto;
-    }
-}
-
-@media only screen and (max-width: 480px) {
-    .container {
-        width: min(var(--container), calc(100% - 28px));
-    }
-
-    .site-nav {
-        padding: 0 12px;
-    }
-
-    .brand-text {
-        max-width: clamp(120px, 50vw, 164px);
-        font-size: 0.62rem;
-        letter-spacing: 0.01em;
-    }
-
-    .logo {
-        width: 56px;
-        max-height: 30px;
-    }
-
-    .hero-copy h1 {
-        font-size: 2.7rem;
-    }
-
-    .hero-lead,
-    .section-intro,
-    .about-col-2 > p,
-    .contact-lead,
-    .services-list p,
-    .layer p {
-        font-size: 0.95rem;
-    }
-
-    .hero-panel,
-    .contact-left,
-    .contact-right,
-    .service-card,
-    .location-card {
-        padding: 22px;
-    }
-
-    .service-index {
-        min-width: 44px;
-        height: 44px;
-    }
-
-    .copyright {
-        font-size: 0.84rem;
-        padding: 14px 0;
-    }
-}
-
-/* Short landscape windows (a phone turned sideways, a split-screen tablet)
-   should not be forced to scroll a full viewport before reaching any copy. */
-@media only screen and (max-height: 560px) and (orientation: landscape) {
-    #header {
-        min-height: auto;
-    }
-
-    .hero-grid {
-        min-height: auto;
-        padding: 26px 0 40px;
-    }
-
-    .hero-copy h1 {
-        font-size: clamp(2.2rem, 6vw, 3.2rem);
-    }
-
-    #about,
-    #services,
-    #success,
     #contact {
         padding: 56px 0;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width: 420px) {
+    .container,
+    .site-nav {
+        width: calc(100% - 32px);
+    }
+
+    .brand-text {
+        font-size: 0.85rem;
+    }
+
+    .nav-menu {
+        left: -16px;
+        right: -16px;
+        padding-left: 16px;
+        padding-right: 16px;
     }
 }
 
@@ -1157,16 +582,7 @@ main:focus {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-    .reveal,
-    .js-reveal .reveal {
-        opacity: 1 !important;
-        transform: none !important;
     }
 }
 
@@ -1179,14 +595,11 @@ main:focus {
 }
 
 .noscript-fallback h1 {
-    font-family: 'Cormorant Garamond', serif;
     font-size: clamp(2rem, 6vw, 3rem);
-    line-height: 1.05;
 }
 
 .noscript-fallback p {
     margin-top: 16px;
-    line-height: 1.8;
     color: var(--muted);
 }
 
